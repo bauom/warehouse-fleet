@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bauom/warehouse-fleet/schemas/decision-contract.json",
+  "title": "Warehouse Fleet Robot Decision Contract",
+  "description": "Per-turn structured response schema enforced on LLM controllers (both server llama-server and browser WebLLM visitor seat). At runtime, the enum lists for `option` and `interaction` are narrowed dynamically to only the physical actions and directed interactions valid for the current observation.",
+  "type": "object",
+  "properties": {
+    "option": {
+      "type": "string",
+      "description": "Selected physical action ID from the current turn's offered options menu (for example: continue_route, pick_up, drop_off, hold_position, move_aside, back_up, go_charge, leave_charger, wait)."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "description": "Required brief single-sentence justification stored in DecisionRecord for the viewer inspector. Never fed back into future observations or radio."
+    },
+    "bubble": {
+      "type": "string",
+      "maxLength": 240,
+      "description": "Optional transient viewer-only status update (12-second display TTL). Stored separately from engine restart state and excluded from observations, action history, and radio."
+    },
+    "interaction": {
+      "type": "string",
+      "description": "Present and required only when directed interaction options (such as request_pass, yield_pass, accept_pass, decline, request_clear) are offered for the current turn. Always includes 'none' as a valid silent choice."
+    }
+  },
+  "required": ["option", "reason"],
+  "additionalProperties": false
+}
